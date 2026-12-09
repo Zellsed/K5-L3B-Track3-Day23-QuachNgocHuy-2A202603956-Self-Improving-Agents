@@ -1,3 +1,5 @@
+import json
+import shutil
 from pathlib import Path
 
 # Cho sẵn trong harness/proposals.py: schema Proposal, bộ đọc JSON nghiêm ngặt và
@@ -19,7 +21,22 @@ def build_reflection_prompt(clusters: list[dict], config_dir: Path, max_cards: i
 
     Xem docs/GUIDE.md § CP3, docs/CONTRACTS.md § Proposer.
     """
-    raise NotImplementedError("TODO T3: build_reflection_prompt")
+    if any(cluster.get("split") != "dev" for cluster in clusters):
+        raise ValueError("Proposer chỉ nhận cụm từ dev")
+    cards = [
+        {"key": cluster["key"], "count": len(cluster["task_ids"]),
+         "events": [{key: item["event"][key] for key in ("suite", "passed", "attempt", "failed_tags")
+                     if key in item["event"]} for item in cluster["evidence"]]}
+        for cluster in clusters[:min(3, max(0, max_cards))]
+    ]
+    paths = ["system_prompt.md", *(p.relative_to(config_dir).as_posix() for p in sorted((config_dir / "skills").glob("*.md"))),
+             "memory.jsonl"]
+    config = {rel: (config_dir / rel).read_text(encoding="utf-8") for rel in paths if (config_dir / rel).is_file()}
+    payload = {"split": "dev", "cards": cards, "config": config}
+    return [
+        {"role": "system", "content": "Propose exactly one change to the agent configuration, using only the dev cards."},
+        {"role": "user", "content": json.dumps(payload, ensure_ascii=False, sort_keys=True)},
+    ]
 
 
 def make_candidate(proposal: Proposal, base_dir: Path, out_dir: Path) -> Path:
@@ -36,4 +53,23 @@ def make_candidate(proposal: Proposal, base_dir: Path, out_dir: Path) -> Path:
 
     Xem docs/GUIDE.md § CP3, docs/CONTRACTS.md § Proposer.
     """
-    raise NotImplementedError("TODO T3: make_candidate")
+    base_dir, out_dir = Path(base_dir), Path(out_dir)
+    if out_dir.exists():
+        raise ValueError("Thư mục ứng viên đã tồn tại")
+    target = base_dir / proposal.target_file
+    if proposal.change_type == "add_skill" and target.exists():
+        raise ValueError("Skill đã tồn tại")
+    before = target.read_text(encoding="utf-8") if target.is_file() else ""
+    if proposal.change_type == "add_memory":
+        separator = "" if not before or before.endswith("\n") else "\n"
+        after = before + separator + "".join(line + "\n" for line in proposal.content.strip().splitlines())
+    else:
+        after = proposal.content
+    if after == before:
+        raise ValueError("Thay đổi rỗng")
+    shutil.copytree(base_dir, out_dir)
+    written = out_dir / proposal.target_file
+    written.parent.mkdir(parents=True, exist_ok=True)
+    written.write_text(after, encoding="utf-8", newline="\n")
+    write_candidate_record(out_dir, proposal, before, after)
+    return out_dir
