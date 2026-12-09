@@ -6,6 +6,7 @@
 |---|---|
 | Mode và model thực dùng | Mode `mock`, 0 USD, 0 lượt gọi mạng. Model ghi trong trace là `qwen/qwen3-coder-30b-a3b-instruct` (model mock). Không chạy live. |
 | Lý do chọn ngưỡng trước val | Khóa PREREG trước khi chạy val, lấy giá trị mẫu của template (đều nằm trong khoảng cho phép). `min_net_gain = 4` (4 cặp = +10 pp trên 40 cặp): đủ cao để không coi nhiễu 1–3 cặp là cải thiện. `max_broken = 2`: cho phép tối đa 2 bài bị làm hỏng khi tăng ròng vẫn đủ. `max_protected_broken = 0` và `max_critical = 0` cố định: không làm hỏng bài protected, không lỗi chạy nghiêm trọng. `max_token_increase_pct = 20`: chặn cải thiện bằng cách nhồi context. `require_significance = false`, `alpha = 0.10`: báo p và CI nhưng không dùng p làm ngưỡng. |
+| Provenance điểm tự chấm | `results/score_public.json` ghi commit `84c3f6a` (CP5), là commit `evaluate.py` đo trên bản sao của repo. Commit nộp cuối là HEAD của nhánh `lab-t3d23`. Hai SHA khác nhau vì sau CP5 chỉ thêm báo cáo, phản tư, cache và bằng chứng probe; không đổi `starter/`, `tests/`, `docs/`, `tools/`, `harness/`, `evaluator/`, `run.py` hay `evaluate.py`. Cả hai commit đều có trong lịch sử Git. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | Không. Ứng viên sinh từ `propose` (mock) với `submission/idea.json`; `used_example = false`, `edited_by_human = false`. Không sửa ứng viên sau khi khóa và sau khi xem kết quả val. |
 
 ## Bảng từ bằng chứng
