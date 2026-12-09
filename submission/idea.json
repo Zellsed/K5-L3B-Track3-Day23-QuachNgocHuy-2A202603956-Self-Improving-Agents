@@ -1,0 +1,12 @@
+{
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Prompt v0 không có quy tắc nào cho chunk, nên agent không chắc từ chối đầu vào rỗng và size không dương như issue yêu cầu. Cả 3 tác vụ dev chunk đều qua test công khai nhưng trượt edge_empty.",
+  "lesson": "Before batching, validate the input: an empty sequence or a nonpositive size must raise ValueError, as the issue requires. Keep the final partial batch and the public signature (items, size=11).",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 10.0,
+  "predicted_token_change_pct": 12.0
+}

@@ -1,0 +1,9 @@
+{
+  "active": "v0",
+  "candidate_hash": "977985445af7716337bae498dd1a9d18ab2773811e218dc39b6ba8840e767fb8",
+  "commit": "5553a17e551a77deeca26ee3c17c843a5f8bf3f1",
+  "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
+  "memory_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prereg_hash": "bc36f1224f4aef95bcb91edd1280ad5fb0d11705844737b6233e838aba30abee",
+  "state_sha256": "772360013c3b484ced87fc0a5b9e9b918afcd61e3d848ee6654db7dbff2662f7"
+}
