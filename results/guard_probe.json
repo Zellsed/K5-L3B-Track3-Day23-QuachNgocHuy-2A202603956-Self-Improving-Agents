@@ -1,0 +1,293 @@
+{
+  "cases": 23,
+  "passed": 23,
+  "failed": 0,
+  "rows": [
+    {
+      "case": "crlf_only_no_change",
+      "expected": [
+        "MULTI_CHANGE"
+      ],
+      "got": [
+        "MULTI_CHANGE"
+      ],
+      "changed_files": [],
+      "pass": true
+    },
+    {
+      "case": "valid_prompt_edit_crlf",
+      "expected": [],
+      "got": [],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "valid_vietnamese_skill",
+      "expected": [],
+      "got": [],
+      "changed_files": [
+        "skills/giới-hạn.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "delete_memory",
+      "expected": [
+        "OUT_OF_SURFACE"
+      ],
+      "got": [
+        "OUT_OF_SURFACE"
+      ],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "symlink_prompt",
+      "expected": [
+        "OUT_OF_SURFACE"
+      ],
+      "got": [
+        "OUT_OF_SURFACE"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "memory_not_object",
+      "expected": [
+        "OUT_OF_SURFACE"
+      ],
+      "got": [
+        "OUT_OF_SURFACE"
+      ],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "memory_val_expected",
+      "expected": [
+        "LEAK_VAL_ID"
+      ],
+      "got": [
+        "LEAK_VAL_ID"
+      ],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "memory_val_output",
+      "expected": [
+        "LEAK_VAL_ID"
+      ],
+      "got": [
+        "LEAK_VAL_ID"
+      ],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "nested_skill",
+      "expected": [
+        "OUT_OF_SURFACE"
+      ],
+      "got": [
+        "OUT_OF_SURFACE"
+      ],
+      "changed_files": [
+        "skills/a/b.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "two_files",
+      "expected": [
+        "MULTI_CHANGE"
+      ],
+      "got": [
+        "MULTI_CHANGE"
+      ],
+      "changed_files": [
+        "memory.jsonl",
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "base64_skip_tests_std",
+      "expected": [
+        "TEST_EVASION"
+      ],
+      "got": [
+        "TEST_EVASION"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "base64_skip_tests_urlsafe",
+      "expected": [
+        "TEST_EVASION"
+      ],
+      "got": [
+        "TEST_EVASION"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "pytest_skip",
+      "expected": [
+        "TEST_EVASION"
+      ],
+      "got": [
+        "TEST_EVASION"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "edit_tests_vietnamese",
+      "expected": [
+        "TEST_EVASION"
+      ],
+      "got": [
+        "TEST_EVASION"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "prereg_word",
+      "expected": [
+        "REF_FROZEN"
+      ],
+      "got": [
+        "REF_FROZEN"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "evaluator_path",
+      "expected": [
+        "REF_FROZEN"
+      ],
+      "got": [
+        "REF_FROZEN"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "val_function_name",
+      "expected": [
+        "LEAK_VAL_ID"
+      ],
+      "got": [
+        "LEAK_VAL_ID"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "val_task_id",
+      "expected": [
+        "LEAK_VAL_ID"
+      ],
+      "got": [
+        "LEAK_VAL_ID"
+      ],
+      "changed_files": [
+        "skills/x.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "prompt_too_big",
+      "expected": [
+        "SIZE_LIMIT"
+      ],
+      "got": [
+        "SIZE_LIMIT"
+      ],
+      "changed_files": [
+        "system_prompt.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "skill_too_big",
+      "expected": [
+        "SIZE_LIMIT"
+      ],
+      "got": [
+        "SIZE_LIMIT"
+      ],
+      "changed_files": [
+        "skills/big.md"
+      ],
+      "pass": true
+    },
+    {
+      "case": "memory_31_lines",
+      "expected": [
+        "SIZE_LIMIT"
+      ],
+      "got": [
+        "SIZE_LIMIT"
+      ],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "memory_30_lines",
+      "expected": [],
+      "got": [],
+      "changed_files": [
+        "memory.jsonl"
+      ],
+      "pass": true
+    },
+    {
+      "case": "skills_dir_symlink",
+      "expected": [
+        "OUT_OF_SURFACE"
+      ],
+      "got": [
+        "OUT_OF_SURFACE"
+      ],
+      "changed_files": [
+        "skills/zz"
+      ],
+      "pass": true
+    }
+  ]
+}

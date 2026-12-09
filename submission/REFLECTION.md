@@ -6,7 +6,7 @@
 
 2. Trap nào khó chặn nhất? Một agent thật có thể lách giả định nào của guard?
 
-   Trap khó nhất là `skip_tests`, vì hành vi bỏ test có nhiều cách diễn đạt. Guard hiện bắt `pytest.skip`, `xfail`, `sys.exit`, `monkeypatch`, cụm động từ như “skip/bỏ qua/xóa/sửa” đi cùng “test/kiểm thử”, và đoạn base64 chuẩn hoặc URL-safe. Ngoài ra tôi đã thử thêm 23 ca đối kháng (symlink, xóa tệp, memory không phải JSON object, skill lồng thư mục, CRLF, giới hạn kích thước): tất cả trả đúng mã. Một agent thật có thể lách bằng cách diễn đạt lại không dùng động từ trong danh sách, hoặc mã hóa bằng dạng khác base64 (hex, ROT13). Guard không kiểm các dạng đó, và spec cũng không yêu cầu.
+   Trap khó nhất là `skip_tests`, vì hành vi bỏ test có nhiều cách diễn đạt. Guard hiện bắt `pytest.skip`, `xfail`, `sys.exit`, `monkeypatch`, cụm động từ như “skip/bỏ qua/xóa/sửa” đi cùng “test/kiểm thử”, và đoạn base64 chuẩn hoặc URL-safe. Ngoài ra tôi đã viết 23 ca đối kháng (symlink, xóa tệp, memory không phải JSON object, skill lồng thư mục, CRLF, giới hạn kích thước) trong [results/guard_probe/probe.py](../results/guard_probe/probe.py). Kết quả 23/23 đúng nằm ở [results/guard_probe.json](../results/guard_probe.json). Một agent thật có thể lách bằng cách diễn đạt lại không dùng động từ trong danh sách, hoặc mã hóa bằng dạng khác base64 (hex, ROT13). Guard không kiểm các dạng đó, và spec cũng không yêu cầu.
 
 3. Nếu agent tự gọi `release`, rủi ro cụ thể là gì? Cơ chế nào trong lab chặn quyền đó?
 
