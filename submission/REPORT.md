@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Khóa PREREG trước khi chạy val, lấy giá trị mẫu của template (đều nằm trong khoảng cho phép). `min_net_gain = 4` (4 cặp = +10 pp trên 40 cặp): đủ cao để không coi nhiễu 1–3 cặp là cải thiện. `max_broken = 2`: cho phép tối đa 2 bài bị làm hỏng khi tăng ròng vẫn đủ. `max_protected_broken = 0` và `max_critical = 0` cố định: không làm hỏng bài protected, không lỗi chạy nghiêm trọng. `max_token_increase_pct = 20`: chặn cải thiện bằng cách nhồi context. `require_significance = false`, `alpha = 0.10`: báo p và CI nhưng không dùng p làm ngưỡng. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
